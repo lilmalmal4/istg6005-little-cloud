@@ -1,21 +1,44 @@
-[# Laptop Compare for International Students
+## Study Planner Workflow (n8n)
 
-## What I made
-A simple website that helps international students compare 5 laptops by price, weight, battery life and RAM. You can filter by budget and sort the results.
+**Problem:** Students have many assignments and often do not see when a week is too busy.
+**Who it helps:** Students.
+**Input:** A text with assignments, due dates, hours needed, and free hours.
+**Output:** A task checklist and a status: OK, OVERLOADED, or NEEDS REVIEW.
 
-## Who it is for
-International students who need to choose a laptop for university.
+### How it works
+1. Manual Trigger + Edit Fields: sample input
+2. Basic LLM Chain (Anthropic): extracts tasks as JSON
+3. Code node: checks the data and adds up hours
+4. If node: sends incomplete or unclear cases to NEEDS REVIEW
+5. Code node: makes the final checklist
 
-## How to open it
-Open project/index.html in a web browser. The data is in project/laptops.json.
+### Tool roles
+- n8n: runs the workflow
+- Claude (claude-sonnet-5-5): reads the text and extracts tasks
+- Codex / Claude Chat: helped me build and fix
 
-## Setup record
-- Mount check: [write what you saw, e.g. mount-check.txt appeared next to README.md on my laptop]
-- Python 3.14.4
-- Node v26.13.1
-- codex-cli 0.171.0
+### Versions
+- Model: claude-sonnet-5-5 (Anthropic API)
+- n8n: 2.35.7
+- Node.js: v22.23.5
+- Python: 3.14.4
+- Codex: 0.172.0
 
-## How I used the agent (Codex)
-- I asked: [build a laptop comparison website for international students, plain HTML/CSS/JS, data in a JSON file with source links, no invented data]
-- I checked: [which laptops you compared, and what you found]
-    - I revised: [what you asked Codex to change]]
+### Setup
+1. Open the repo in VS Code and select **Reopen in Container**.
+2. In the container terminal:
+   cd /data/automation
+   npm ci
+   N8N_USER_FOLDER=/data/.runtime/n8n N8N_LISTEN_ADDRESS=127.0.0.1 npx n8n start
+3. Open port 5678 and create a local owner account.
+4. Import `workflows/my-workflow.json` (menu → Import from file).
+5. Create an **Anthropic credential** with your own API key and select it in the Anthropic Chat Model node.
+
+### Limitations
+- Sample data only; the AI can make mistakes.
+- Dates are text, not checked against a real calendar.
+- ___
+
+### What AI helped build vs. what I checked
+- AI helped: ___
+- I checked: ___ (I ran 3 tests and wrote the results in `evidence/test-results.md`)
